@@ -48,9 +48,11 @@ Press **See example result** at any time to return to it.
 | 3. Search | For each claim, the app calls `web_search_exa` on Pollinations' hosted Exa Search MCP (`/mcp/exa`) with up to 5 results. | 1 per claim |
 | 4. Judge | `openai/gpt-5.4-nano` reads the numbered search results and returns a verdict, explanation and cited result numbers. | 1 per claim with results |
 
-A typical three-claim transcript costs about **$0.02** and makes 6 API calls (extraction,
-three searches, two verdicts). A 12-minute audio clip has a worst-case estimate of about
-**$0.07**.
+A three-claim pasted transcript where every claim finds sources makes 7 API calls (one
+extraction, three searches, three verdicts) and costs about **$0.03**; the three searches
+alone are $0.021. When a claim's search returns nothing usable, its verdict call is
+skipped, so it makes 6 calls and costs a little less. A 12-minute audio clip has a
+worst-case estimate of about **$0.07**.
 
 ### Verdict safety rules
 
@@ -166,11 +168,12 @@ the Pages URL.
   and empty-claims cases, API error envelopes, retries and rate limits, usage and cost
   estimates, media helpers, copy text, and the full pipeline against mocked Pollinations
   APIs.
-- The browser check passes against the built site, including a full mocked live flow
-  through the real `polli-connect` widget and real badge asset.
-- **Not run in this environment:** real paid API calls and a real OAuth sign-in, because
-  no Pollinations key was available to the build environment. Those need one manual pass
-  with a real account.
+- The browser check passes against the deployed GitHub Pages site and the local build
+  (79 checks), including a full mocked live flow through the real `polli-connect` widget
+  and real badge asset.
+- **Not run in this environment:** real Pollinations API calls (transcription, Exa Search
+  MCP, verdicts) and a real OAuth sign-in, because no Pollinations key was available to
+  the build environment. Those need one manual pass with a real account.
 
 To do that manual pass: open the live app, click **Sign in with Pollinations**, approve
 the budget and scopes, run **See example result** first if you want a zero-cost tour, then
