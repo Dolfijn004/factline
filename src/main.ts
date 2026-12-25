@@ -653,9 +653,11 @@ function paintClaim(): void {
 
   card.append(el("h3", "claim-text", claim.claim));
 
-  const quote = el("blockquote", "claim-quote");
-  quote.append(el("p", undefined, `“${claim.quote}”`), el("cite", undefined, "Said in the clip"));
-  card.append(quote);
+  if (claim.quote) {
+    const quote = el("blockquote", "claim-quote");
+    quote.append(el("p", undefined, `“${claim.quote}”`), el("cite", undefined, "Said in the clip"));
+    card.append(quote);
+  }
 
   const why = el("div", "claim-why");
   why.append(el("p", "eyebrow", "Why this verdict"), el("p", "claim-explanation", claim.explanation));
