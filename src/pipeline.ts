@@ -10,6 +10,7 @@ import { cleanInline, formatClock, formatCount, normalizeTimestamp } from "./for
 import {
   cutAtLine,
   findTimestampInTranscript,
+  isQuoteInTranscript,
   formatTranscriptForModel,
   prepareAudioForUpload,
 } from "./media";
@@ -669,6 +670,8 @@ export async function runCheck(opts: RunOptions): Promise<CheckOutcome> {
 
   const claims = extracted.claims.map((claim) => ({
     ...claim,
+    // Only show words as "said in the clip" when they are in the transcript.
+    quote: isQuoteInTranscript(transcriptForModel, claim.quote) ? claim.quote : "",
     timestamp:
       claim.timestamp ?? findTimestampInTranscript(transcriptForModel, claim.quote),
   }));

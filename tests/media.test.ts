@@ -17,6 +17,7 @@ import {
   downsampleMono,
   encodeWavMono,
   findTimestampInTranscript,
+  isQuoteInTranscript,
   formatTranscriptForModel,
   mixToMono,
 } from "../src/media";
@@ -126,6 +127,16 @@ describe("transcript helpers", () => {
     expect(findTimestampInTranscript(transcript, "Eiffel Tower")).toBeNull();
     expect(findTimestampInTranscript(transcript, "not in the transcript at all")).toBeNull();
     expect(findTimestampInTranscript("no timestamps here at all", "no timestamps here")).toBeNull();
+  });
+
+  it("accepts a quote only when its words are in the transcript", () => {
+    const transcript = "[00:10] The Eiffel Tower is\n[00:14] 330 metres tall.";
+    expect(isQuoteInTranscript(transcript, "the Eiffel Tower is 330 metres tall!")).toBe(true);
+    expect(isQuoteInTranscript(transcript, "The Eiffel Tower is 300 metres tall.")).toBe(false);
+    expect(isQuoteInTranscript("9:00 is too early.", "10:30 is too early.")).toBe(false);
+    expect(isQuoteInTranscript("The plan is now here.", "The plan is nowhere.")).toBe(false);
+    expect(isQuoteInTranscript("मैंने खाना खाया", "मैंने खाना खोया")).toBe(false);
+    expect(isQuoteInTranscript(transcript, "")).toBe(false);
   });
 });
 

@@ -236,6 +236,18 @@ export function cutAtLine(text: string, maxChars: number): string {
   return (lastBreak > maxChars * 0.6 ? slice.slice(0, lastBreak) : slice).trimEnd();
 }
 
+/** Check that a quote's words are in the transcript, ignoring timestamps, case, punctuation and line breaks. */
+export function isQuoteInTranscript(transcript: string, quote: string): boolean {
+  const normalize = (text: string) =>
+    text
+      .replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g, " ")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+      .trim();
+  const needle = normalize(quote);
+  return needle !== "" && normalize(transcript).includes(needle);
+}
+
 /** Find the timestamp line that contains the start of a quote. */
 export function findTimestampInTranscript(transcript: string, quote: string): string | null {
   const lines = transcript
